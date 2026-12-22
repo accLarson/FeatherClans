@@ -5,7 +5,7 @@ import dev.zerek.featherclans.config.FeatherClansConfig;
 import dev.zerek.featherclans.config.FeatherClansMessages;
 import dev.zerek.featherclans.data.Request;
 import dev.zerek.featherclans.managers.ClanManager;
-import dev.zerek.featherclans.utilities.ChatUtility;
+import dev.zerek.featherclans.utilities.HiddenMemberUtility;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -82,7 +82,7 @@ public class ManageCommand implements CommandExecutor {
 
                 String message = Arrays.stream(args).skip(3).collect(Collectors.joining(" "));
 
-                Component messageBody = ChatUtility.markHiddenMembers(plugin, message, manager.getOfflinePlayersByClan(tag));
+                Component messageBody = HiddenMemberUtility.markHiddenMembers(plugin, message, manager.getOfflinePlayersByClan(tag));
                 TagResolver messageResolver = Placeholder.component("message", messageBody);
 
                 for (OfflinePlayer player : manager.getOfflinePlayersByClan(tag)) {

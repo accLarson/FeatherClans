@@ -2,7 +2,7 @@ package dev.zerek.featherclans.commands;
 
 import dev.zerek.featherclans.FeatherClans;
 import dev.zerek.featherclans.config.FeatherClansMessages;
-import dev.zerek.featherclans.utilities.ChatUtility;
+import dev.zerek.featherclans.utilities.HiddenMemberUtility;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -75,7 +75,7 @@ public class AllyChatCommand implements CommandExecutor {
 
         List<OfflinePlayer> candidates = new ArrayList<>(clanPlayers);
         candidates.addAll(allyPlayers);
-        Component messageBody = ChatUtility.markHiddenMembers(plugin, message, candidates);
+        Component messageBody = HiddenMemberUtility.markHiddenMembers(plugin, message, candidates);
         TagResolver messageResolver = Placeholder.component("message", messageBody);
 
         List<Player> allRecipients = new ArrayList<>();

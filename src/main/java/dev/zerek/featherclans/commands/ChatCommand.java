@@ -2,7 +2,7 @@ package dev.zerek.featherclans.commands;
 
 import dev.zerek.featherclans.FeatherClans;
 import dev.zerek.featherclans.config.FeatherClansMessages;
-import dev.zerek.featherclans.utilities.ChatUtility;
+import dev.zerek.featherclans.utilities.HiddenMemberUtility;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -66,7 +66,7 @@ public class ChatCommand implements CommandExecutor {
 
         List<OfflinePlayer> players = plugin.getClanManager().getOfflinePlayersByClan(clan);
 
-        Component messageBody = ChatUtility.markHiddenMembers(plugin, message, players);
+        Component messageBody = HiddenMemberUtility.markHiddenMembers(plugin, message, players);
         TagResolver messageResolver = Placeholder.component("message", messageBody);
 
         List<Player> onlinePlayers = new ArrayList<>();

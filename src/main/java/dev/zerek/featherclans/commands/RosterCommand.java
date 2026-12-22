@@ -110,7 +110,7 @@ public class RosterCommand implements CommandExecutor {
                         .thenComparing(m -> !plugin.getClanManager().isOfflinePlayerOfficer(m)))
                 .collect(Collectors.toList());
 
-        ChatUtility chatUtility = new ChatUtility(this.plugin);
+        ChatUtility chatUtility = new ChatUtility();
         MiniMessage parser = MiniMessage.builder().tags(TagResolver.builder().resolver(StandardTags.color()).resolver(StandardTags.reset()).build()).build();
 
         String coloredTag = plugin.getClanManager().getColorTag(clanTag);
